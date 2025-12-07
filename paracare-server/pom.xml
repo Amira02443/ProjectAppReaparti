@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>tn.paracare</groupId>
+        <artifactId>paracare-distributed</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>paracare-server</artifactId>
+    <packaging>jar</packaging>
+
+    <n>ParaCare Server</n>
+    <description>Serveur RMI + TCP + UDP</description>
+
+    <dependencies>
+        <!-- Dépendance vers paracare-common -->
+        <dependency>
+            <groupId>tn.paracare</groupId>
+            <artifactId>paracare-common</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        
+        <!-- Logging -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Plugin pour créer un JAR exécutable -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.2.2</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>paracare.server.ServerLauncher</mainClass>
+                            <addClasspath>true</addClasspath>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
